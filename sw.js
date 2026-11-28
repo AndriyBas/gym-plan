@@ -1,5 +1,5 @@
 /* Offline support: app shell + drawings cached on install; photos, fonts and video thumbnails cached when first seen. */
-const VERSION = 'gp-v1';
+const VERSION = 'gp-v2';
 const SHELL = [
 "./",
 "index.html",

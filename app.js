@@ -31,6 +31,27 @@
     return h ? ROTATION[(ROTATION.indexOf(h.day) + 1) % 4] : 'a';
   };
 
+  // ---------- language (form cues + every-session blocks) ----------
+  const lang = () => (store.settings.lang === 'ua' ? 'ua' : 'en');
+  const T = {
+    en: { cues: 'Form cues', avoid: 'Avoid:', guide: 'Step-by-step guide', every: 'Every session',
+      warm: 'Warm-up · 8 min', warmL: ['3–4 min SkiErg or assault bike', "World's greatest stretch, cat-cow, band dislocates, glute bridges", '2–3 ramp-up sets on the first exercise'],
+      cool: 'Cool-down · 5 min', coolL: ['Stretch the muscles you worked, 20–30 s each', 'A few minutes of slow nasal breathing'],
+      rules: 'Maintenance rules', rulesL: ['Keep weights steady; add load only when a set is clearly too easy.', 'Day B is about pace, not load.', 'Day D: tempo 3-1-1 on #1–4 (3 s down, 1 s pause, 1 s up).', 'Feeling flat? Drop to 2 working sets.', 'Avoid jogging the morning before Day A or Day C.'] },
+    ua: { cues: 'Техніка виконання', avoid: 'Уникай:', guide: 'Покрокова інструкція (англ.)', every: 'Щоразу',
+      warm: 'Розминка · 8 хв', warmL: ['3–4 хв на лижному тренажері або аеробайку', '«Найкраща розтяжка у світі», «кішка-корова», прокрутка гумки через плечі, сідничний місток', '2–3 розминкові підходи в першій вправі'],
+      cool: 'Заминка · 5 хв', coolL: ['Розтягни опрацьовані м’язи, по 20–30 с', 'Кілька хвилин спокійного дихання носом'],
+      rules: 'Правила підтримки форми', rulesL: ['Ваги стабільні; додавай, лише коли підхід явно легкий.', 'День B — про темп, а не про вагу.', 'День D: темп 3-1-1 у вправах 1–4 (3 с вниз, 1 с пауза, 1 с угору).', 'Почуваєшся млявим? Зменш до 2 робочих підходів.', 'Не бігай зранку перед днем A або днем C.'] },
+  };
+  const t = (k) => T[lang()][k];
+  const langSwitch = () => `<div class="lang" role="group" aria-label="Language of cues"><button type="button" data-lang="en" aria-pressed="${lang() === 'en'}">EN</button><button type="button" data-lang="ua" aria-pressed="${lang() === 'ua'}">UA</button></div>`;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-lang]'); if (!b) return;
+    if (store.settings.lang === b.dataset.lang) return;
+    store.settings.lang = b.dataset.lang; save();
+    const y = window.scrollY; route(true); window.scrollTo(0, y);
+  });
+
   // ---------- dialog (no native confirm in some webviews) ----------
   function ask(text, yesLabel = 'Yes') {
     return new Promise((resolve) => {
@@ -93,6 +114,7 @@
   });
 
   // ---------- views ----------
+  const openSecs = new Set();
   function viewHome() {
     keepAwake(false);
     const nid = nextDayId(), nd = dayById(nid), act = store.active;
@@ -107,12 +129,11 @@
       <p class="sub">2 full-body sessions a week · RPE 7–8, stop with 1–2 reps left.</p>
       ${resume}${next}
       <div class="days">${cards}</div>
-      <h2 class="section-h">Every session</h2>
-      <details class="card"><summary>Warm-up · 8 min</summary><ul><li>3–4 min SkiErg or assault bike</li><li>World's greatest stretch, cat-cow, band dislocates, glute bridges</li><li>2–3 ramp-up sets on the first exercise</li></ul></details>
-      <details class="card"><summary>Cool-down · 5 min</summary><ul><li>Stretch the muscles you worked, 20–30 s each</li><li>A few minutes of slow nasal breathing</li></ul></details>
-      <details class="card"><summary>Maintenance rules</summary><ul><li>Keep weights steady; add load only when a set is clearly too easy.</li><li>Day B is about pace, not load.</li><li>Day D: tempo 3-1-1 on #1–4 (3 s down, 1 s pause, 1 s up).</li><li>Feeling flat? Drop to 2 working sets.</li><li>Avoid jogging the morning before Day A or Day C.</li></ul></details>
+      <div class="h-row"><h2 class="section-h">${esc(t('every'))}</h2>${langSwitch()}</div>
+      ${[['warm', 'warmL'], ['cool', 'coolL'], ['rules', 'rulesL']].map(([h, l]) => `<details class="card" data-sec="${h}"${openSecs.has(h) ? ' open' : ''}><summary>${esc(t(h))}</summary><ul>${t(l).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}
       <p class="foot">Workout history is stored only in this browser on this device.</p>
     </div>`;
+    app.querySelectorAll('details[data-sec]').forEach((d) => d.addEventListener('toggle', () => { d.open ? openSecs.add(d.dataset.sec) : openSecs.delete(d.dataset.sec); }));
   }
 
   function viewDay(id) {
@@ -143,21 +164,22 @@
   // Exercise detail (preview, not tracking)
   function viewExercise(id, idx) {
     const d = dayById(id); const it = d && d.items[idx]; if (!it) return go('#/');
-    app.innerHTML = `<div class="wrap">
+    app.innerHTML = `<div class="wrap has-bar">
       <div class="top"><a class="icon-btn" href="#/day/${d.id}" aria-label="Back">←</a><h1>${esc(d.title)}</h1></div>
       ${slider(it)}
       <div class="ex-head"><p class="num">${esc(it.num)}${it.group ? ' · ' + esc(groupName(it.group)) : ''}</p><h2>${esc(it.en)}</h2><p class="ua" lang="uk">${esc(it.ua)}</p></div>
       <div class="target"><strong>${esc(it.sets)} × ${esc(it.target)}</strong><span>${it.rest ? 'rest ' + it.rest + ' s' : ''}</span></div>
       ${cuesBlock(it)}
-      <div class="wk-nav">${idx > 0 ? `<a class="btn ghost" href="#/day/${d.id}/${idx - 1}">← Previous</a>` : '<span></span>'}${idx < d.items.length - 1 ? `<a class="btn ghost" href="#/day/${d.id}/${idx + 1}">Next →</a>` : ''}</div>
-    </div>`;
+    </div>
+    <nav class="bottom-bar" aria-label="Exercise navigation"><div class="wk-nav">${idx > 0 ? `<a class="btn ghost" href="#/day/${d.id}/${idx - 1}">← Previous</a>` : `<a class="btn ghost" href="#/day/${d.id}">← Day ${esc(d.id.toUpperCase())}</a>`}${idx < d.items.length - 1 ? `<a class="btn" href="#/day/${d.id}/${idx + 1}">Next →</a>` : `<a class="btn" href="#/day/${d.id}">Done ✓</a>`}</div></nav>`;
     wireSlider();
   }
 
   function cuesBlock(it) {
-    return `<div class="cues"><h3>Form cues</h3><ol>${it.cues.map((c) => `<li>${esc(c)}</li>`).join('')}</ol>
-      <p class="avoid"><b>Avoid:</b> ${esc(it.avoid)}</p>
-      <a href="${esc(it.guide)}" target="_blank" rel="noopener">Step-by-step guide — ${esc(it.guideSrc)} ↗</a></div>`;
+    const ua = lang() === 'ua' && it.cues_ua;
+    return `<div class="cues"><div class="h-row"><h3>${esc(t('cues'))}</h3>${langSwitch()}</div><ol${ua ? ' lang="uk"' : ''}>${(ua ? it.cues_ua : it.cues).map((c) => `<li>${esc(c)}</li>`).join('')}</ol>
+      <p class="avoid"${ua ? ' lang="uk"' : ''}><b>${esc(t('avoid'))}</b> ${esc(ua ? it.avoid_ua : it.avoid)}</p>
+      <a href="${esc(it.guide)}" target="_blank" rel="noopener">${esc(t('guide'))} — ${esc(it.guideSrc)} ↗</a></div>`;
   }
 
   function slider(it) {
@@ -213,7 +235,7 @@
     const lastTxt = store.last[it.key] ? `Last time: ${esc(store.last[it.key].w || '—')} kg × ${esc(store.last[it.key].r || '—')}` : 'First time logging this one — pick a weight that feels like RPE 7–8.';
     const g = groupOf(d, a.pos);
     const flow = g.length > 1 ? `${groupName(it.group)}: ${g.map((j) => d.items[j].en).join(' → ')}` : '';
-    app.innerHTML = `<div class="wrap">
+    app.innerHTML = `<div class="wrap has-bar">
       <div class="wk-top"><button class="icon-btn" id="end" aria-label="End workout">✕</button>
         <div class="meta"><b>${esc(d.title)} · ${a.pos + 1}/${d.items.length}</b><span id="elapsed">${fmtTime((Date.now() - a.started) / 1000)}</span> elapsed</div>
         <a class="icon-btn" href="#/workout/list" aria-label="All exercises">☰</a></div>
@@ -230,8 +252,8 @@
       <button class="btn big ${finished ? 'ghost' : 'ok'}" id="setdone">${finished ? 'Next exercise →' : '✓ Set done'}</button>
       ${flow ? `<p class="flow">${esc(flow)}</p>` : ''}
       ${cuesBlock(it)}
-      <div class="wk-nav"><button class="btn ghost" id="prev" ${a.pos === 0 ? 'disabled' : ''}>← Previous</button><button class="btn ghost" id="next">${a.pos === d.items.length - 1 ? 'Finish' : 'Skip →'}</button></div>
-    </div>`;
+    </div>
+    <nav class="bottom-bar" aria-label="Exercise navigation"><div class="wk-nav"><button class="btn ghost" id="prev" ${a.pos === 0 ? 'disabled' : ''}>← Previous</button><button class="btn ghost" id="next">${a.pos === d.items.length - 1 ? 'Finish workout' : 'Next →'}</button></div></nav>`;
     wireSlider();
     clearInterval(viewWorkout.t); viewWorkout.t = setInterval(() => { const el = $('#elapsed'); if (el && store.active) el.textContent = fmtTime((Date.now() - store.active.started) / 1000); else clearInterval(viewWorkout.t); }, 1000);
     app.querySelectorAll('[data-step]').forEach((b) => b.onclick = () => {
@@ -340,7 +362,7 @@
 
   // ---------- router ----------
   function go(h) { if (location.hash === h) route(); else location.hash = h; }
-  function route() {
+  function route(keepScroll) {
     const h = location.hash || '#/';
     const p = h.replace(/^#\/?/, '').split('/');
     if (p[0] !== 'workout') clearInterval(viewWorkout.t);
@@ -352,9 +374,9 @@
     else if (p[0] === 'history') viewHistory();
     else if (p[0] === 'settings') viewSettings();
     else viewHome();
-    if (!h.startsWith('#/workout')) window.scrollTo(0, 0);
+    if (!keepScroll && !h.startsWith('#/workout')) window.scrollTo(0, 0);
   }
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', () => route());
 
   fetch('data/plan.json').then((r) => r.json()).then((d) => { plan = d; route(); })
     .catch(() => { app.innerHTML = '<div class="wrap"><p class="empty">Could not load the plan. Check your connection and reload.</p></div>'; });

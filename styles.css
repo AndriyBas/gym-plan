@@ -144,3 +144,21 @@ details.card ul, details.card ol { margin: 8px 0 2px; padding-left: 20px; color:
 .toggle-row input { width: 24px; height: 24px; accent-color: var(--acc); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 a.day-card, a.ex-row, a.icon-btn { text-decoration: none; color: inherit; }
+
+/* v2: sticky bottom navigation (fixed for reliable iOS Safari behaviour) */
+.wrap.has-bar { padding-bottom: calc(96px + var(--safe-b)); }
+.bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 16px calc(10px + var(--safe-b)); background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--line); transform: translateZ(0); }
+@supports not (background: color-mix(in srgb, red 50%, blue)) { .bottom-bar { background: var(--bg); } }
+.bottom-bar .wk-nav { max-width: 688px; margin: 0 auto; }
+.wk-nav .btn { width: 100%; }
+/* v2: illustration capped at ~60% of the screen height */
+.slide { max-height: 60vh; max-height: 60svh; }
+/* v2: language switch */
+.h-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.h-row .section-h { margin: 26px 0 10px; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--card2); flex: none; }
+.lang button { border: 0; background: transparent; min-width: 44px; min-height: 34px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--mute); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--acc); color: #fff; }
+.lang button:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.cues .h-row { margin-bottom: 4px; }
+.cues .h-row h3 { margin: 0; }
