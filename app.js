@@ -203,15 +203,20 @@
     const dots = () => [...document.querySelectorAll('.nav-dots button')];
     const slides = () => [...track.children];
     let want = null, wantT = 0;
+    const cur = () => (want ? slides().indexOf(want) : Math.round(track.scrollLeft / Math.max(1, track.clientWidth)));
+    const mark = (c) => dots().forEach((d, i) => { const v = String(i === c); if (d.getAttribute('aria-current') !== v) d.setAttribute('aria-current', v); });
+    const settle = () => { clearTimeout(wantT); if (want && Math.abs(track.scrollLeft - want.offsetLeft) > 4) track.scrollLeft = want.offsetLeft; want = null; mark(Math.round(track.scrollLeft / Math.max(1, track.clientWidth))); };
+    // while a tapped tab/arrow animates the track, keep the highlight on the target (no flicker through the slides in between)
+    track.addEventListener('scroll', () => { if (!want) mark(Math.round(track.scrollLeft / Math.max(1, track.clientWidth))); }, { passive: true });
+    track.addEventListener('scrollend', () => { if (want && Math.abs(track.scrollLeft - want.offsetLeft) <= 4) settle(); });
+    track.addEventListener('touchstart', () => { if (want) { clearTimeout(wantT); want = null; } }, { passive: true });
     const goTo = (i) => {
       const s = slides()[Math.max(0, Math.min(i, slides().length - 1))]; if (!s) return;
-      want = s; const wi = slides().indexOf(s); dots().forEach((d, j) => d.setAttribute('aria-current', String(j === wi)));
+      want = s; mark(slides().indexOf(s));
       track.scrollTo({ left: s.offsetLeft, behavior: 'smooth' });
       clearTimeout(wantT); // a smooth scroll can be cancelled by snap/layout (e.g. an image finishing loading): land it
-      wantT = setTimeout(() => { if (want && Math.abs(track.scrollLeft - want.offsetLeft) > 4) track.scrollLeft = want.offsetLeft; want = null; }, 900);
+      wantT = setTimeout(settle, 900);
     };
-    const cur = () => (want ? slides().indexOf(want) : Math.round(track.scrollLeft / Math.max(1, track.clientWidth)));
-    track.addEventListener('scroll', () => { const c = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); dots().forEach((d, i) => d.setAttribute('aria-current', String(i === c))); }, { passive: true });
     $('.sl-arrow.l').onclick = () => goTo(cur() - 1);
     $('.sl-arrow.r').onclick = () => goTo(cur() + 1);
     track.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') goTo(cur() - 1); if (e.key === 'ArrowRight') goTo(cur() + 1); });
