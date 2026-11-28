@@ -205,7 +205,8 @@
     let want = null, wantT = 0;
     const goTo = (i) => {
       const s = slides()[Math.max(0, Math.min(i, slides().length - 1))]; if (!s) return;
-      want = s; track.scrollTo({ left: s.offsetLeft, behavior: 'smooth' });
+      want = s; const wi = slides().indexOf(s); dots().forEach((d, j) => d.setAttribute('aria-current', String(j === wi)));
+      track.scrollTo({ left: s.offsetLeft, behavior: 'smooth' });
       clearTimeout(wantT); // a smooth scroll can be cancelled by snap/layout (e.g. an image finishing loading): land it
       wantT = setTimeout(() => { if (want && Math.abs(track.scrollLeft - want.offsetLeft) > 4) track.scrollLeft = want.offsetLeft; want = null; }, 900);
     };
