@@ -239,7 +239,7 @@
     const doneSets = d.items.reduce((n, x) => n + Math.min((a.done[x.key] || []).length, x.sets), 0);
     const prev = done[done.length - 1] || store.last[it.key] || {};
     const w = prev.w ?? '', r = prev.r ?? firstNum(it.target);
-    const lastTxt = store.last[it.key] ? `Last time: ${esc(store.last[it.key].w || '—')} kg × ${esc(store.last[it.key].r || '—')}` : 'First time logging this one — pick a weight that feels like RPE 7–8.';
+    const lastTxt = store.last[it.key] ? `Last time: ${store.last[it.key].w ? esc(store.last[it.key].w) + ' kg × ' : ''}${esc(store.last[it.key].r || '—')}${store.last[it.key].w ? '' : ' (no weight)'}` : 'First time logging this one — pick a weight that feels like RPE 7–8.';
     const g = groupOf(d, a.pos);
     const flow = g.length > 1 ? `${groupName(it.group)}: ${g.map((j) => d.items[j].en).join(' → ')}` : '';
     app.innerHTML = `<div class="wrap has-bar">
@@ -356,7 +356,7 @@
       <p class="foot">Photos: Pexels (free licence). Videos: embedded from YouTube; credit to each channel. Drawings made for this plan.</p></div>`;
     $('#snd').onchange = (e) => { s.sound = e.target.checked; save(); if (s.sound) { unlockAudio(); beep(); } };
     $('#vib').onchange = (e) => { s.vibe = e.target.checked; save(); };
-    $('#wipe').onclick = async () => { if (await ask('Erase all workout history and saved weights on this device?', 'Erase')) { store = blank(); save(); go('#/'); } };
+    $('#wipe').onclick = async () => { if (await ask('Erase all workout history and saved weights on this device?', 'Erase')) { const keep = store.settings; store = blank(); store.settings = keep; save(); go('#/'); } };
   }
 
   function viewWorkoutList() {
@@ -369,6 +369,7 @@
 
   // ---------- router ----------
   function go(h) { if (location.hash === h) route(); else location.hash = h; }
+  let lastHash = '';
   function route(keepScroll) {
     const h = location.hash || '#/';
     const p = h.replace(/^#\/?/, '').split('/');
@@ -381,7 +382,9 @@
     else if (p[0] === 'history') viewHistory();
     else if (p[0] === 'settings') viewSettings();
     else viewHome();
-    if (!keepScroll && !h.startsWith('#/workout')) window.scrollTo(0, 0);
+    // a new screen starts at the top; re-rendering the same screen keeps its position
+    if (!keepScroll && h !== lastHash) window.scrollTo(0, 0);
+    lastHash = h;
   }
   window.addEventListener('hashchange', () => route());
 
