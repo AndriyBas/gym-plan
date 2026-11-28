@@ -122,7 +122,7 @@
     const next = act ? '' : `<div class="next"><p>Next up</p><h2>${esc(nd.title)}</h2><p>${esc(nd.style)} · ${nd.items.length} exercises · ~${nd.minutes} min</p><a class="btn" href="#/day/${nid}">Open ${esc(nd.title)}</a></div>`;
     const cards = plan.days.map((d) => {
       const last = lastSession(d.id);
-      return `<a class="day-card" href="#/day/${d.id}"><img src="${esc(d.items[0].frames[0].src)}" alt="" loading="lazy"><div><h3>${esc(d.title)}</h3><p>${esc(d.style)}</p><p><span class="badge${d.id === nid ? ' acc' : ''}">${esc(d.week)}</span> ${d.items.length} exercises${last ? ' · last ' + esc(fmtDate(last.end)) : ''}</p></div></a>`;
+      return `<a class="day-card" href="#/day/${d.id}"><img src="${esc(d.items[0].frames[0].src)}" alt="" loading="lazy"><div><h3>${esc(d.title)}</h3><p>${esc(d.style)}</p><p><span class="badge${d.id === nid ? ' acc' : ''}">${esc(d.week)}</span> ${d.items.length} exercise${d.items.length === 1 ? '' : 's'}${last ? ' · last ' + esc(fmtDate(last.end)) : ''}</p></div></a>`;
     }).join('');
     app.innerHTML = `<div class="wrap">
       <div class="top"><h1>Gym Plan</h1><a class="icon-btn" href="#/history" aria-label="History">⏱</a><a class="icon-btn" href="#/settings" aria-label="Settings">⚙</a></div>
@@ -171,7 +171,7 @@
       <div class="target"><strong>${esc(it.sets)} × ${esc(it.target)}</strong><span>${it.rest ? 'rest ' + it.rest + ' s' : ''}</span></div>
       ${cuesBlock(it)}
     </div>
-    <nav class="bottom-bar" aria-label="Exercise navigation"><div class="wk-nav">${idx > 0 ? `<a class="btn ghost" href="#/day/${d.id}/${idx - 1}">← Previous</a>` : `<a class="btn ghost" href="#/day/${d.id}">← Day ${esc(d.id.toUpperCase())}</a>`}${idx < d.items.length - 1 ? `<a class="btn" href="#/day/${d.id}/${idx + 1}">Next →</a>` : `<a class="btn" href="#/day/${d.id}">Done ✓</a>`}</div></nav>`;
+    <nav class="bottom-bar" aria-label="Exercise navigation"><div class="wk-nav">${idx > 0 ? `<a class="btn ghost" href="#/day/${d.id}/${idx - 1}">← Previous</a>` : `<a class="btn ghost" href="#/day/${d.id}">← ${esc(d.title)}</a>`}${idx < d.items.length - 1 ? `<a class="btn" href="#/day/${d.id}/${idx + 1}">Next →</a>` : `<a class="btn" href="#/day/${d.id}">Done ✓</a>`}</div></nav>`;
     wireSlider();
   }
 

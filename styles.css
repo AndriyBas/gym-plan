@@ -162,3 +162,6 @@ a.day-card, a.ex-row, a.icon-btn { text-decoration: none; color: inherit; }
 .lang button:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
 .cues .h-row { margin-bottom: 4px; }
 .cues .h-row h3 { margin: 0; }
+/* keep every slide at its 6:5 box even when a photo is tall (aspect-ratio min-size fix) */
+.slide { overflow: hidden; min-height: 0; }
+.slides { align-items: flex-start; }
