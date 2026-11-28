@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141414">
+<meta name="description" content="Andrii's 2-session maintenance gym plan — workout mode, rest timer and set tracker.">
+<meta name="robots" content="noindex, nofollow">
+<title>Gym Plan</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+
+<div id="rest" class="rest" hidden role="dialog" aria-modal="true" aria-labelledby="rest-title">
+  <div class="rest-box">
+    <p class="rest-label" id="rest-title">Rest</p>
+    <div class="rest-ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="ring-bg"/><circle cx="60" cy="60" r="54" class="ring-fg" id="rest-arc"/></svg>
+      <span id="rest-time">1:30</span>
+    </div>
+    <p class="rest-next" id="rest-next"></p>
+    <div class="rest-actions">
+      <button class="btn ghost" data-rest="-15">−15 s</button>
+      <button class="btn" data-rest="skip">Skip rest</button>
+      <button class="btn ghost" data-rest="15">+15 s</button>
+    </div>
+  </div>
+</div>
+
+<div id="dialog" class="dialog" hidden role="dialog" aria-modal="true">
+  <div class="dialog-box">
+    <p id="dialog-text"></p>
+    <div class="dialog-actions">
+      <button class="btn ghost" id="dialog-no">Cancel</button>
+      <button class="btn danger" id="dialog-yes">Yes</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

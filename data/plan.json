@@ -1,0 +1,1549 @@
+{
+ "version": 1,
+ "days": [
+  {
+   "id": "a",
+   "title": "Day A",
+   "style": "Heavy & Simple",
+   "week": "Week 1",
+   "note": "Straight sets, low reps, long rest.",
+   "minutes": 55,
+   "items": [
+    {
+     "key": "trapbar",
+     "num": "1",
+     "en": "Trap-Bar Deadlift",
+     "ua": "Станова тяга з трап-грифом (гексагональним грифом)",
+     "sets": 4,
+     "target": "5",
+     "rest": 150,
+     "group": null,
+     "cues": [
+      "Stand in the centre of the bar, feet hip-width.",
+      "Hips higher than knees, lower than shoulders.",
+      "Chest up, back flat, brace your abs before you lift.",
+      "Push the floor away and stand tall; lower along the same path."
+     ],
+     "avoid": "Leaning back or shrugging at the top.",
+     "guide": "https://www.strengthlog.com/trap-bar-deadlift-with-low-handles/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "HCFTFM8jIwg",
+      "channel": "Criticalbench"
+     },
+     "photos": [
+      {
+       "id": "4853280",
+       "page": "https://www.pexels.com/photo/a-young-man-lifting-a-barbell-4853280/",
+       "caption": "Similar lift: barbell deadlift"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/trapbar-1.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/trapbar-2.svg",
+       "label": "Finish"
+      }
+     ]
+    },
+    {
+     "key": "ohp",
+     "num": "2",
+     "en": "Standing Barbell Overhead Press",
+     "ua": "Армійський жим штанги стоячи",
+     "sets": 3,
+     "target": "5–7",
+     "rest": 120,
+     "group": null,
+     "cues": [
+      "Grip just outside shoulders, bar on front delts, elbows slightly in front of bar.",
+      "Squeeze glutes and abs — legs stay locked.",
+      "Move your head back slightly, press straight up, then head \"through the window\".",
+      "Lock out with the bar over mid-foot."
+     ],
+     "avoid": "Arching the lower back to finish the rep.",
+     "guide": "https://www.strengthlog.com/overhead-press/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "ZXpdJOLNoWw",
+      "channel": "Bobby Maximus"
+     },
+     "photos": [
+      {
+       "id": "14591574",
+       "page": "https://www.pexels.com/photo/man-lifting-a-barbell-14591574/",
+       "caption": "Barbell shoulder press"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/ohp-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/ohp-1.svg",
+       "label": "Pressing"
+      }
+     ]
+    },
+    {
+     "key": "chinup",
+     "num": "3",
+     "en": "Weighted Chin-Up",
+     "ua": "Підтягування зворотним хватом з обтяженням",
+     "sets": 3,
+     "target": "5–8",
+     "rest": 120,
+     "group": null,
+     "cues": [
+      "Underhand grip, shoulder-width; start from a dead hang.",
+      "Pull shoulders down first, then drive elbows to your ribs.",
+      "Chin clears the bar; keep legs still (no kipping).",
+      "Lower under control to full arm extension."
+     ],
+     "avoid": "Half reps or swinging the legs.",
+     "guide": "https://fitnessvolt.com/weighted-pull-up-and-chin-up/",
+     "guideSrc": "Fitness Volt (video)",
+     "video": {
+      "id": "ktTWlfShrP8",
+      "channel": "Horton Barbell"
+     },
+     "photos": [
+      {
+       "id": "3838290",
+       "page": "https://www.pexels.com/photo/strong-male-athlete-pulling-up-on-bar-in-gym-3838290/",
+       "caption": "Chin-up"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/chinup-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/chinup-1.svg",
+       "label": "Top"
+      }
+     ]
+    },
+    {
+     "key": "legpress",
+     "num": "4",
+     "en": "Leg Press",
+     "ua": "Жим ногами в тренажері",
+     "sets": 3,
+     "target": "10–12",
+     "rest": 90,
+     "group": null,
+     "cues": [
+      "Feet shoulder-width, mid-platform; back and hips flat on the pad.",
+      "Lower until knees are ~90°, knees tracking over toes.",
+      "Push through the whole foot.",
+      "Stop just short of locking the knees."
+     ],
+     "avoid": "Lowering so deep that your hips peel off the seat.",
+     "guide": "https://www.strengthlog.com/leg-press/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "tRV9hBDT3us",
+      "channel": "B2 Muscle Lab"
+     },
+     "photos": [
+      {
+       "id": "19254709",
+       "page": "https://www.pexels.com/photo/legs-of-man-exercising-at-gym-19254709/",
+       "caption": "Leg press"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/legpress-1.svg",
+       "label": "Bottom"
+      },
+      {
+       "src": "sketches/legpress-2.svg",
+       "label": "Finish"
+      }
+     ]
+    },
+    {
+     "key": "cablefly",
+     "num": "5",
+     "en": "Low-to-High Cable Fly",
+     "ua": "Зведення рук на блоці знизу вгору",
+     "sets": 2,
+     "target": "12–15",
+     "rest": 60,
+     "group": null,
+     "cues": [
+      "Pulleys at the lowest setting, one step forward, staggered stance.",
+      "Slight fixed bend in the elbows.",
+      "Sweep hands up and together to chin height.",
+      "Squeeze the upper chest, return slowly."
+     ],
+     "avoid": "Turning it into a front raise or curl (bending elbows more).",
+     "guide": "https://www.muscleandstrength.com/exercises/cable-lower-chest-raise.html",
+     "guideSrc": "Muscle & Strength (video guide)",
+     "video": {
+      "id": "KFl3Re5UbPo",
+      "channel": "Live Lean TV"
+     },
+     "photos": [
+      {
+       "id": "32695897",
+       "page": "https://www.pexels.com/photo/man-performing-cable-fly-exercise-in-gym-32695897/",
+       "caption": "Cable fly"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/cablefly-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/cablefly-1.svg",
+       "label": "Finish"
+      }
+     ]
+    },
+    {
+     "key": "preacher",
+     "num": "6a · SS",
+     "en": "Preacher Curl (EZ bar)",
+     "ua": "Згинання рук на лаві Скотта",
+     "sets": 2,
+     "target": "12",
+     "rest": 60,
+     "group": "SS6",
+     "cues": [
+      "Pad snug in your armpits, upper arms flat on the pad.",
+      "Curl until forearms are near vertical.",
+      "Lower slowly to almost-straight arms.",
+      "Keep wrists neutral."
+     ],
+     "avoid": "Lifting the elbows or bouncing out of the bottom.",
+     "guide": "https://www.strengthlog.com/barbell-preacher-curl/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "e7X6G07KnPI",
+      "channel": "FIT.nl"
+     },
+     "photos": [
+      {
+       "id": "17559309",
+       "page": "https://www.pexels.com/photo/man-practicing-at-gym-17559309/",
+       "caption": "Similar: machine biceps curl"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/preacher-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/preacher-1.svg",
+       "label": "Curling"
+      }
+     ]
+    },
+    {
+     "key": "kickback",
+     "num": "6b · SS",
+     "en": "Dumbbell Triceps Kickback",
+     "ua": "Розгинання руки з гантеллю в нахилі",
+     "sets": 2,
+     "target": "12",
+     "rest": 60,
+     "group": "SS6",
+     "cues": [
+      "Hinge forward, back flat, upper arm parallel to the floor.",
+      "Elbow stays pinned by your side.",
+      "Straighten the arm fully, squeeze 1 s.",
+      "Lower to 90° with control."
+     ],
+     "avoid": "Swinging the upper arm to move the weight.",
+     "guide": "https://fitbod.me/exercises/dumbbell-kickbacks",
+     "guideSrc": "Fitbod (video)",
+     "video": {
+      "id": "JUBH-Y91FLU",
+      "channel": "Asbury UPT"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/kickback-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/kickback-1.svg",
+       "label": "Finish"
+      }
+     ]
+    },
+    {
+     "key": "calfstand",
+     "num": "7a · SS",
+     "en": "Standing Calf Raise",
+     "ua": "Підйом на носки стоячи (тренажер)",
+     "sets": 3,
+     "target": "12–15",
+     "rest": 60,
+     "group": "SS7",
+     "cues": [
+      "Balls of feet on the edge, knees straight but soft.",
+      "Drop heels for a full stretch.",
+      "Rise as high as possible, pause 1 s.",
+      "Slow on the way down."
+     ],
+     "avoid": "Bouncing or bending the knees to help.",
+     "guide": "https://www.strengthlog.com/standing-calf-raise/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "4HQ8Am9IuME",
+      "channel": "J2FIT Strength & Conditioning"
+     },
+     "photos": [
+      {
+       "id": "13965339",
+       "page": "https://www.pexels.com/photo/calves-of-woman-at-gym-13965339/",
+       "caption": "Calf raise"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/calfstand-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/calfstand-1.svg",
+       "label": "Top"
+      }
+     ]
+    },
+    {
+     "key": "deadbug",
+     "num": "7b · SS",
+     "en": "Dead Bug",
+     "ua": "«Мертвий жук» (лежачи, протилежні рука й нога)",
+     "sets": 3,
+     "target": "8 / side",
+     "rest": 60,
+     "group": "SS7",
+     "cues": [
+      "On your back, arms up, hips and knees at 90°.",
+      "Press your lower back into the floor.",
+      "Slowly extend the opposite arm and leg.",
+      "Exhale as you extend, return, switch sides."
+     ],
+     "avoid": "The lower back arching off the floor.",
+     "guide": "https://www.strengthlog.com/dead-bugs/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "bxn9FBrt4-A",
+      "channel": "NASM"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/deadbug-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/deadbug-1.svg",
+       "label": "Reach"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "title": "Day B",
+   "style": "Circuit / Density",
+   "week": "Week 1",
+   "note": "Do each tri-set back-to-back, rest 90 s, 3 rounds.",
+   "minutes": 45,
+   "items": [
+    {
+     "key": "goblet",
+     "num": "TS1 · 1",
+     "en": "Goblet Squat",
+     "ua": "Гоблет-присідання з гантеллю (гирею) біля грудей",
+     "sets": 3,
+     "target": "12",
+     "rest": 90,
+     "group": "TS1",
+     "cues": [
+      "Hold the dumbbell vertically against your chest.",
+      "Feet shoulder-width, toes slightly out.",
+      "Sit down between your heels, elbows inside the knees.",
+      "Drive up through the whole foot, chest tall."
+     ],
+     "avoid": "Heels lifting or the chest dropping forward.",
+     "guide": "https://www.strengthlog.com/goblet-squat/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "nfX7IFK9UNI",
+      "channel": "NASM"
+     },
+     "photos": [
+      {
+       "id": "36990296",
+       "page": "https://www.pexels.com/photo/female-athlete-performing-dumbbell-squats-indoors-36990296/",
+       "caption": "Dumbbell squat"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/goblet-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/goblet-1.svg",
+       "label": "Bottom"
+      }
+     ]
+    },
+    {
+     "key": "pushup",
+     "num": "TS1 · 2",
+     "en": "Push-Up",
+     "ua": "Віджимання від підлоги (з диском на спині, якщо легко)",
+     "sets": 3,
+     "target": "12–15",
+     "rest": 90,
+     "group": "TS1",
+     "cues": [
+      "Hands just outside shoulders, body in one straight line.",
+      "Elbows ~45° from your body.",
+      "Chest to a fist-height from the floor.",
+      "Press up while keeping glutes and abs tight."
+     ],
+     "avoid": "Sagging hips or flaring the elbows wide.",
+     "guide": "https://www.strengthlog.com/push-up/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "WDIpL0pjun0",
+      "channel": "NASM"
+     },
+     "photos": [
+      {
+       "id": "4162491",
+       "page": "https://www.pexels.com/photo/man-doing-push-ups-4162491/",
+       "caption": "Push-up"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/pushup-1.svg",
+       "label": "Top"
+      },
+      {
+       "src": "sketches/pushup-2.svg",
+       "label": "Bottom"
+      }
+     ]
+    },
+    {
+     "key": "dbrow",
+     "num": "TS1 · 3",
+     "en": "Single-Arm Dumbbell Row",
+     "ua": "Тяга гантелі однією рукою в нахилі (з упором на лаву)",
+     "sets": 3,
+     "target": "10 / side",
+     "rest": 90,
+     "group": "TS1",
+     "cues": [
+      "Knee and hand on the bench, back flat.",
+      "Let the dumbbell hang for a full stretch.",
+      "Pull the elbow toward your hip.",
+      "Lower slowly; don't rotate the torso."
+     ],
+     "avoid": "Twisting the body to heave the weight.",
+     "guide": "https://www.strengthlog.com/dumbbell-row/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "S_kOe9mOLlg",
+      "channel": "Epseia Plaza"
+     },
+     "photos": [
+      {
+       "id": "17210045",
+       "page": "https://www.pexels.com/photo/body-builder-during-training-at-gym-17210045/",
+       "caption": "Dumbbell row"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/dbrow-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/dbrow-1.svg",
+       "label": "Top"
+      }
+     ]
+    },
+    {
+     "key": "kbswing",
+     "num": "TS2 · 1",
+     "en": "Kettlebell Swing",
+     "ua": "Махи гирею (двома руками)",
+     "sets": 3,
+     "target": "15",
+     "rest": 90,
+     "group": "TS2",
+     "cues": [
+      "Hinge at the hips, not a squat; shins near vertical.",
+      "Hike the bell back between your legs.",
+      "Snap hips forward — arms just guide it to chest height.",
+      "Stand tall at the top: glutes and abs squeezed."
+     ],
+     "avoid": "Lifting with the arms or rounding the back.",
+     "guide": "https://www.strengthlog.com/kettlebell-swing/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "6A0yJetx7hg",
+      "channel": "PureGym"
+     },
+     "photos": [
+      {
+       "id": "3888411",
+       "page": "https://www.pexels.com/photo/strong-confident-sportsman-during-training-with-kettlebell-in-gym-3888411/",
+       "caption": "Kettlebell swing"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/kbswing-2.svg",
+       "label": "Hike"
+      },
+      {
+       "src": "sketches/kbswing-1.svg",
+       "label": "Top"
+      }
+     ]
+    },
+    {
+     "key": "landmine",
+     "num": "TS2 · 2",
+     "en": "Half-Kneeling Landmine Press",
+     "ua": "Жим ландмайну (кінця штанги) однією рукою з напівколіна",
+     "sets": 3,
+     "target": "10 / side",
+     "rest": 90,
+     "group": "TS2",
+     "cues": [
+      "Down knee on the same side as the pressing arm.",
+      "Squeeze that glute; ribs down.",
+      "Press up and forward along the bar's path.",
+      "Reach a little at the top, lower to the shoulder. (Demo shows it standing — same press.)"
+     ],
+     "avoid": "Leaning back or arching to finish.",
+     "guide": "https://www.strengthlog.com/one-arm-landmine-press/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "H94pwr-7iN0",
+      "channel": "RAWR Strength"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/landmine-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/landmine-1.svg",
+       "label": "Finish"
+      }
+     ]
+    },
+    {
+     "key": "invrow",
+     "num": "TS2 · 3",
+     "en": "Inverted Row",
+     "ua": "Горизонтальні («австралійські») підтягування на штанзі в рамі",
+     "sets": 3,
+     "target": "10–12",
+     "rest": 90,
+     "group": "TS2",
+     "cues": [
+      "Bar at waist height in the rack; hang underneath it.",
+      "Heels down, body straight from head to heels.",
+      "Pull your chest to the bar, squeeze shoulder blades.",
+      "Lower to straight arms."
+     ],
+     "avoid": "Hips sagging toward the floor.",
+     "guide": "https://www.strengthlog.com/inverted-row/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "cEvMu6RYSwc",
+      "channel": "Horton Barbell"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/invrow-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/invrow-1.svg",
+       "label": "Top"
+      }
+     ]
+    },
+    {
+     "key": "lateral",
+     "num": "TS3 · 1",
+     "en": "Dumbbell Lateral Raise",
+     "ua": "Махи гантелями в сторони стоячи",
+     "sets": 3,
+     "target": "15",
+     "rest": 90,
+     "group": "TS3",
+     "cues": [
+      "Slight bend in the elbows, lean very slightly forward.",
+      "Raise out to the sides, leading with the elbows.",
+      "Stop at shoulder height.",
+      "Lower in 2–3 s."
+     ],
+     "avoid": "Shrugging or swinging the weights up.",
+     "guide": "https://www.strengthlog.com/dumbbell-lateral-raise/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "XPPfnSEATJA",
+      "channel": "NASM"
+     },
+     "photos": [
+      {
+       "id": "5327464",
+       "page": "https://www.pexels.com/photo/man-lifting-dumbbells-inside-a-gym-5327464/",
+       "caption": "Dumbbell raise"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/lateral-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/lateral-1.svg",
+       "label": "Top"
+      }
+     ]
+    },
+    {
+     "key": "spider",
+     "num": "TS3 · 2",
+     "en": "Spider Curl",
+     "ua": "Згинання рук «павук» (лежачи грудьми на похилій лаві)",
+     "sets": 3,
+     "target": "12",
+     "rest": 90,
+     "group": "TS3",
+     "cues": [
+      "Chest on a 45° bench, arms hanging straight down.",
+      "Upper arms stay vertical the whole time.",
+      "Curl up and squeeze at the top.",
+      "Lower all the way to straight arms."
+     ],
+     "avoid": "Pulling the elbows back to cheat the weight up.",
+     "guide": "https://www.strengthlog.com/spider-curl/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "HVMSdknyZ6g",
+      "channel": "ThriveTraining"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/spider-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/spider-1.svg",
+       "label": "Curling"
+      }
+     ]
+    },
+    {
+     "key": "cablecrunch",
+     "num": "TS3 · 3",
+     "en": "Kneeling Cable Crunch",
+     "ua": "Скручування на верхньому блоці стоячи на колінах",
+     "sets": 3,
+     "target": "15",
+     "rest": 90,
+     "group": "TS3",
+     "cues": [
+      "Kneel, rope held beside your head.",
+      "Hips stay high and still.",
+      "Curl your ribs toward your hips (round the spine).",
+      "Return slowly to a stretch."
+     ],
+     "avoid": "Sitting back with the hips — that's a hip hinge, not a crunch.",
+     "guide": "https://www.strengthlog.com/cable-crunch/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "kc0PRn372lo",
+      "channel": "Live Lean TV"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/cablecrunch-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/cablecrunch-1.svg",
+       "label": "Crunch"
+      }
+     ]
+    },
+    {
+     "key": "farmer",
+     "num": "Finisher",
+     "en": "Farmer's Carry",
+     "ua": "«Прогулянка фермера» (ходьба з важкими гантелями в руках)",
+     "sets": 3,
+     "target": "40 m",
+     "rest": 60,
+     "group": null,
+     "cues": [
+      "Pick the weights up with a flat back.",
+      "Stand tall, shoulders down and back.",
+      "Short, quick steps, brace your abs.",
+      "Set the weights down with control."
+     ],
+     "avoid": "Leaning or letting the shoulders roll forward.",
+     "guide": "https://www.strengthlog.com/farmers-walk/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "8OtwXwrJizk",
+      "channel": "PureGym"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/farmer-1.svg",
+       "label": "Walking"
+      },
+      {
+       "src": "sketches/farmer-2.svg",
+       "label": "Next step"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "title": "Day C",
+   "style": "Unilateral & Stability",
+   "week": "Week 2",
+   "note": "One side at a time — start with your weaker side.",
+   "minutes": 55,
+   "items": [
+    {
+     "key": "lunge",
+     "num": "1",
+     "en": "Dumbbell Walking Lunge",
+     "ua": "Випади в ходьбі з гантелями",
+     "sets": 3,
+     "target": "10 / leg",
+     "rest": 90,
+     "group": null,
+     "cues": [
+      "Long step so the front shin stays near vertical.",
+      "Drop the back knee toward the floor.",
+      "Torso upright, dumbbells hanging at your sides.",
+      "Drive through the front heel into the next step."
+     ],
+     "avoid": "Front knee caving inward.",
+     "guide": "https://www.strengthlog.com/dumbbell-walking-lunge/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "3pekGdX2RcU",
+      "channel": "Horton Barbell"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/lunge-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/lunge-1.svg",
+       "label": "Bottom"
+      }
+     ]
+    },
+    {
+     "key": "sadbbench",
+     "num": "2",
+     "en": "Single-Arm Dumbbell Bench Press",
+     "ua": "Жим гантелі однією рукою лежачи",
+     "sets": 3,
+     "target": "8–10 / side",
+     "rest": 90,
+     "group": null,
+     "cues": [
+      "Feet planted wide, free hand on your chest or the bench.",
+      "Brace hard so you don't roll toward the weight.",
+      "Lower to chest level, elbow ~45°.",
+      "Press straight up."
+     ],
+     "avoid": "Hips and shoulders twisting off the bench.",
+     "guide": "https://www.muscleandstrength.com/exercises/one-arm-dumbbell-bench-press.html",
+     "guideSrc": "Muscle & Strength (video guide)",
+     "video": {
+      "id": "tzhUWsFN22g",
+      "channel": "Horton Barbell"
+     },
+     "photos": [
+      {
+       "id": "3839310",
+       "page": "https://www.pexels.com/photo/man-in-white-tank-top-and-grey-shorts-lifting-weights-3839310/",
+       "caption": "Similar: two-arm dumbbell press"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/sadbbench-1.svg",
+       "label": "Top"
+      },
+      {
+       "src": "sketches/sadbbench-2.svg",
+       "label": "Bottom"
+      }
+     ]
+    },
+    {
+     "key": "slrdl",
+     "num": "3",
+     "en": "Single-Leg Romanian Deadlift",
+     "ua": "Румунська тяга на одній нозі з гантеллю",
+     "sets": 3,
+     "target": "8–10 / leg",
+     "rest": 75,
+     "group": null,
+     "cues": [
+      "Soft knee on the standing leg.",
+      "Hinge forward as the free leg reaches back.",
+      "Head to back heel in one line; hips stay square.",
+      "Stand up by squeezing the glute. (Demo uses a barbell — same pattern.)"
+     ],
+     "avoid": "Opening the hip — the free leg rotating outward.",
+     "guide": "https://www.strengthlog.com/single-leg-romanian-deadlift/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "k83AIfjDbnI",
+      "channel": "Caroline Drury Fitness"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/slrdl-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/slrdl-1.svg",
+       "label": "Bottom"
+      }
+     ]
+    },
+    {
+     "key": "meadows",
+     "num": "4",
+     "en": "Meadows Row",
+     "ua": "Тяга Медоуза (тяга кінця штанги однією рукою в нахилі)",
+     "sets": 3,
+     "target": "10 / side",
+     "rest": 75,
+     "group": null,
+     "cues": [
+      "Stand side-on to the bar end, staggered stance.",
+      "Free forearm on your front knee.",
+      "Overhand grip on the thick end of the bar.",
+      "Drive the elbow high and back, lower to a full stretch."
+     ],
+     "avoid": "Twisting the torso to lift.",
+     "guide": "https://fitbod.me/exercises/meadow-landmine-row",
+     "guideSrc": "Fitbod (video)",
+     "video": {
+      "id": "G-jU1aPVhnY",
+      "channel": "John Meadows (mountaindog1)"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/meadows-1.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/meadows-2.svg",
+       "label": "Top"
+      }
+     ]
+    },
+    {
+     "key": "sadbpress",
+     "num": "5",
+     "en": "Standing Single-Arm Dumbbell Press",
+     "ua": "Жим гантелі однією рукою стоячи",
+     "sets": 2,
+     "target": "10 / side",
+     "rest": 60,
+     "group": null,
+     "cues": [
+      "Feet hip-width, glutes and abs tight.",
+      "Dumbbell at the shoulder, palm forward or neutral.",
+      "Press straight up to lockout.",
+      "Lower to the shoulder with control."
+     ],
+     "avoid": "Leaning sideways away from the weight.",
+     "guide": "https://fitbod.me/exercises/standing-single-arm-dumbbell-shoulder-press",
+     "guideSrc": "Fitbod (video)",
+     "video": {
+      "id": "JyJJLEnCcUo",
+      "channel": "Live Lean TV"
+     },
+     "photos": [
+      {
+       "id": "7289370",
+       "page": "https://www.pexels.com/photo/a-man-doing-a-dumbbell-shoulder-press-7289370/",
+       "caption": "Similar: two-arm dumbbell press"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/sadbpress-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/sadbpress-1.svg",
+       "label": "Pressing"
+      }
+     ]
+    },
+    {
+     "key": "bayesian",
+     "num": "6a · SS",
+     "en": "Bayesian Cable Curl",
+     "ua": "Згинання руки на нижньому блоці за спиною (стоячи спиною до блоку)",
+     "sets": 2,
+     "target": "12 / side",
+     "rest": 60,
+     "group": "SS6",
+     "cues": [
+      "Low pulley, face away, one step forward.",
+      "Let the arm hang slightly behind your body.",
+      "Curl without letting the elbow drift forward.",
+      "Lower to a full stretch."
+     ],
+     "avoid": "Elbow swinging forward to finish the rep.",
+     "guide": "https://www.strengthlog.com/bayesian-curl/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "S6HnE1fDlaI",
+      "channel": "FitByRune"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/bayesian-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/bayesian-1.svg",
+       "label": "Curling"
+      }
+     ]
+    },
+    {
+     "key": "pushdown",
+     "num": "6b · SS",
+     "en": "Single-Arm Reverse-Grip Pushdown",
+     "ua": "Розгинання руки на блоці зворотним хватом однією рукою",
+     "sets": 2,
+     "target": "12 / side",
+     "rest": 60,
+     "group": "SS6",
+     "cues": [
+      "High pulley, single handle, palm facing up.",
+      "Elbow pinned to your side.",
+      "Straighten the arm fully, squeeze 1 s.",
+      "Let the forearm rise just past 90°."
+     ],
+     "avoid": "The elbow moving forward and back.",
+     "guide": "https://www.muscleandstrength.com/exercises/reverse-grip-one-arm-tricep-pushdown.html",
+     "guideSrc": "Muscle & Strength (video guide)",
+     "video": {
+      "id": "T-VqDSPFnOI",
+      "channel": "Horton Barbell"
+     },
+     "photos": [
+      {
+       "id": "13616289",
+       "page": "https://www.pexels.com/photo/a-woman-doing-triceps-pushdowns-13616289/",
+       "caption": "Similar: two-hand pushdown"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/pushdown-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/pushdown-1.svg",
+       "label": "Finish"
+      }
+     ]
+    },
+    {
+     "key": "slcalf",
+     "num": "7a · SS",
+     "en": "Single-Leg Calf Raise",
+     "ua": "Підйом на носок однією ногою (з гантеллю)",
+     "sets": 2,
+     "target": "12–15 / leg",
+     "rest": 60,
+     "group": "SS7",
+     "cues": [
+      "Ball of one foot on a step, dumbbell in the same-side hand.",
+      "Hold a rail with the other hand; free foot behind.",
+      "Full stretch at the bottom.",
+      "Rise high, pause 1 s."
+     ],
+     "avoid": "Short, bouncy reps.",
+     "guide": "https://www.muscleandstrength.com/exercises/standing-one-leg-calf-raise-with-dumbbell.html",
+     "guideSrc": "Muscle & Strength (video guide)",
+     "video": {
+      "id": "KcTEGifMTDY",
+      "channel": "OPEX Fitness"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/slcalf-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/slcalf-1.svg",
+       "label": "Top"
+      }
+     ]
+    },
+    {
+     "key": "copenhagen",
+     "num": "7b · SS",
+     "en": "Copenhagen Plank",
+     "ua": "Копенгагенська планка (бокова планка, верхня нога на лаві)",
+     "sets": 2,
+     "target": "20–30 s / side",
+     "rest": 60,
+     "group": "SS7",
+     "cues": [
+      "Side plank, elbow under your shoulder.",
+      "Top leg's inner ankle on the bench (easier: knee on bench).",
+      "Lift hips so head to feet is one line.",
+      "Squeeze the inner thigh and hold."
+     ],
+     "avoid": "Hips dropping toward the floor.",
+     "guide": "https://www.strengthlog.com/copenhagen-plank/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "5cTh21BfXzI",
+      "channel": "Horton Barbell"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/copenhagen-1.svg",
+       "label": "Hold"
+      }
+     ]
+    },
+    {
+     "key": "suitcase",
+     "num": "8",
+     "en": "Suitcase Carry",
+     "ua": "«Валіза» — ходьба з гантеллю в одній руці (корпус рівний)",
+     "sets": 3,
+     "target": "30 m / side",
+     "rest": 60,
+     "group": null,
+     "cues": [
+      "Heavy dumbbell in one hand, arm long.",
+      "Shoulders level, torso vertical.",
+      "Walk slowly, abs braced.",
+      "Switch hands and repeat."
+     ],
+     "avoid": "Leaning toward the weight (or away from it).",
+     "guide": "https://www.muscleandstrength.com/exercises/dumbbell-suitcase-carry",
+     "guideSrc": "Muscle & Strength (video guide)",
+     "video": {
+      "id": "cF_CrM2eC4U",
+      "channel": "Third Space London"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/suitcase-1.svg",
+       "label": "Walking"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "title": "Day D",
+   "style": "Tempo & Machines",
+   "week": "Week 2",
+   "note": "Tempo 3-1-1 on #1–4: 3 s down, 1 s pause, 1 s up.",
+   "minutes": 55,
+   "items": [
+    {
+     "key": "pendulum",
+     "num": "1",
+     "en": "Pendulum Squat (or Smith Machine Squat)",
+     "ua": "Маятникові присідання в тренажері (або присідання в тренажері Сміта)",
+     "sets": 3,
+     "target": "8–10",
+     "rest": 120,
+     "group": null,
+     "cues": [
+      "Back flat on the pad, feet hip-width on the platform.",
+      "Lower in 3 s, knees tracking over toes.",
+      "Pause 1 s at thighs-parallel or slightly below.",
+      "Push through heels without locking the knees."
+     ],
+     "avoid": "Lower back lifting off the pad at the bottom.",
+     "guide": "https://www.strengthlog.com/pendulum-squat/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "Nmq-8AK-GJQ",
+      "channel": "Ben Mighty"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/pendulum-1.svg",
+       "label": "Bottom"
+      },
+      {
+       "src": "sketches/pendulum-2.svg",
+       "label": "Top"
+      }
+     ]
+    },
+    {
+     "key": "dbbench",
+     "num": "2",
+     "en": "Flat Dumbbell Bench Press",
+     "ua": "Жим гантелей лежачи на горизонтальній лаві",
+     "sets": 3,
+     "target": "8–10",
+     "rest": 90,
+     "group": null,
+     "cues": [
+      "Shoulder blades squeezed together, feet planted.",
+      "Lower in 3 s to chest level, elbows ~45°.",
+      "Pause 1 s at the bottom.",
+      "Press up and slightly together."
+     ],
+     "avoid": "Elbows flaring out at 90°.",
+     "guide": "https://www.strengthlog.com/dumbbell-chest-press/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "M0tN99QgPyU",
+      "channel": "All Strength Training"
+     },
+     "photos": [
+      {
+       "id": "15917308",
+       "page": "https://www.pexels.com/photo/man-lying-down-and-lifting-dumbbells-15917308/",
+       "caption": "Dumbbell bench press"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/dbbench-1.svg",
+       "label": "Bottom"
+      },
+      {
+       "src": "sketches/dbbench-2.svg",
+       "label": "Top"
+      }
+     ]
+    },
+    {
+     "key": "tbar",
+     "num": "3",
+     "en": "Chest-Supported T-Bar Row",
+     "ua": "Т-тяга з упором грудьми",
+     "sets": 3,
+     "target": "10",
+     "rest": 90,
+     "group": null,
+     "cues": [
+      "Chest firmly on the pad, feet set.",
+      "Start with arms long and shoulders stretched.",
+      "Pull elbows back, squeeze shoulder blades 1 s.",
+      "Lower in 3 s."
+     ],
+     "avoid": "Lifting the chest off the pad to jerk the weight.",
+     "guide": "https://www.garagegymreviews.com/t-bar-row",
+     "guideSrc": "Garage Gym Reviews (GIF)",
+     "video": {
+      "id": "FQyC1XtmRVQ",
+      "channel": "NateHyske"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/tbar-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/tbar-1.svg",
+       "label": "Top"
+      }
+     ]
+    },
+    {
+     "key": "backext",
+     "num": "4",
+     "en": "Weighted 45° Back Extension",
+     "ua": "Гіперекстензія під кутом 45° з диском",
+     "sets": 3,
+     "target": "12",
+     "rest": 75,
+     "group": null,
+     "cues": [
+      "Pad just below the hip bones, heels anchored.",
+      "Hold a plate to your chest.",
+      "Hinge down in 3 s with a neutral spine.",
+      "Rise until your body is one straight line — no further."
+     ],
+     "avoid": "Over-arching past straight at the top. (Demo shows the 90° version — same movement.)",
+     "guide": "https://www.strengthlog.com/back-extension/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "2abwVvEU-NU",
+      "channel": "ThriveTraining"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/backext-1.svg",
+       "label": "Top"
+      }
+     ]
+    },
+    {
+     "key": "pecdeck",
+     "num": "5a · SS",
+     "en": "Pec Deck Fly",
+     "ua": "Зведення рук у тренажері «метелик»",
+     "sets": 2,
+     "target": "12–15",
+     "rest": 60,
+     "group": "SS5",
+     "cues": [
+      "Seat so handles are at chest height.",
+      "Slight bend in the elbows.",
+      "Bring arms together and squeeze 1 s.",
+      "Open slowly to a comfortable stretch."
+     ],
+     "avoid": "Shoulders rolling forward at the end.",
+     "guide": "https://www.strengthlog.com/pec-deck/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "hZ0CGRaKwbQ",
+      "channel": "Hammer Fitness"
+     },
+     "photos": [
+      {
+       "id": "14616295",
+       "page": "https://www.pexels.com/photo/man-training-at-gym-on-chest-fly-machine-14616295/",
+       "caption": "Chest fly machine"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/pecdeck-1.svg",
+       "label": "Open"
+      }
+     ]
+    },
+    {
+     "key": "revpec",
+     "num": "5b · SS",
+     "en": "Reverse Pec Deck",
+     "ua": "Розведення рук у тренажері «метелик» (задні дельти)",
+     "sets": 2,
+     "target": "12–15",
+     "rest": 60,
+     "group": "SS5",
+     "cues": [
+      "Face the pad, handles at shoulder height.",
+      "Arms nearly straight.",
+      "Sweep back leading with the elbows.",
+      "Pause, return slowly."
+     ],
+     "avoid": "Shrugging the shoulders up.",
+     "guide": "https://www.strengthlog.com/reverse-machine-fly/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "8iB5-YKcS3g",
+      "channel": "Hammer Fitness"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/revpec-1.svg",
+       "label": "Finish"
+      }
+     ]
+    },
+    {
+     "key": "legext",
+     "num": "6a · SS",
+     "en": "Leg Extension",
+     "ua": "Розгинання ніг сидячи в тренажері",
+     "sets": 2,
+     "target": "12–15",
+     "rest": 60,
+     "group": "SS6",
+     "cues": [
+      "Knee joint lined up with the machine's pivot.",
+      "Roller just above the ankles.",
+      "Extend fully, pause 1 s.",
+      "Lower in 2–3 s."
+     ],
+     "avoid": "Kicking the weight up with momentum.",
+     "guide": "https://www.strengthlog.com/leg-extension/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "4zOky6-n78I",
+      "channel": "J2FIT Strength & Conditioning"
+     },
+     "photos": [
+      {
+       "id": "19722966",
+       "page": "https://www.pexels.com/photo/man-exercising-his-legs-at-the-gym-19722966/",
+       "caption": "Leg extension"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/legext-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/legext-1.svg",
+       "label": "Top"
+      }
+     ]
+    },
+    {
+     "key": "seatcalf",
+     "num": "6b · SS",
+     "en": "Seated Calf Raise",
+     "ua": "Підйом на носки сидячи в тренажері",
+     "sets": 2,
+     "target": "12–15",
+     "rest": 60,
+     "group": "SS6",
+     "cues": [
+      "Pad snug on the lower thighs.",
+      "Balls of feet on the edge.",
+      "Full stretch, pause 1 s.",
+      "Rise high, pause 1 s."
+     ],
+     "avoid": "Bouncing out of the bottom.",
+     "guide": "https://www.strengthlog.com/seated-calf-raise/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "QCfQyNXEzS8",
+      "channel": "MuscleWiki"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/seatcalf-2.svg",
+       "label": "Stretch"
+      },
+      {
+       "src": "sketches/seatcalf-1.svg",
+       "label": "Top"
+      }
+     ]
+    },
+    {
+     "key": "zottman",
+     "num": "7a · SS",
+     "en": "Zottman Curl",
+     "ua": "Згинання Зоттмана (вгору прямим хватом, вниз — зворотним)",
+     "sets": 2,
+     "target": "12",
+     "rest": 60,
+     "group": "SS7",
+     "cues": [
+      "Curl up with palms facing up.",
+      "At the top, rotate palms to face down.",
+      "Lower slowly palms-down.",
+      "Rotate back at the bottom."
+     ],
+     "avoid": "Elbows drifting forward.",
+     "guide": "https://www.strengthlog.com/zottman-curl/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "pD5UjruEkaM",
+      "channel": "Horton Barbell"
+     },
+     "photos": [
+      {
+       "id": "12314077",
+       "page": "https://www.pexels.com/photo/a-man-working-out-in-the-gym-12314077/",
+       "caption": "Similar: dumbbell curl"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/zottman-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/zottman-1.svg",
+       "label": "Curling"
+      }
+     ]
+    },
+    {
+     "key": "macdip",
+     "num": "7b · SS",
+     "en": "Machine Triceps Dip",
+     "ua": "Віджимання в тренажері для трицепса",
+     "sets": 2,
+     "target": "12",
+     "rest": 60,
+     "group": "SS7",
+     "cues": [
+      "Sit tall, shoulders down and back.",
+      "Elbows point back, close to your body.",
+      "Press down to full lockout.",
+      "Return until elbows reach ~90°."
+     ],
+     "avoid": "Shoulders rolling forward or shrugging.",
+     "guide": "https://fitbod.me/exercises/machine-tricep-dip",
+     "guideSrc": "Fitbod (video)",
+     "video": {
+      "id": "ZbwR2zyENEY",
+      "channel": "Hammer Fitness"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/macdip-1.svg",
+       "label": "Mid-rep"
+      },
+      {
+       "src": "sketches/macdip-2.svg",
+       "label": "Lockout"
+      }
+     ]
+    },
+    {
+     "key": "declinesitup",
+     "num": "8",
+     "en": "Decline Weighted Sit-Up",
+     "ua": "Скручування на похилій лаві (головою вниз) з диском",
+     "sets": 3,
+     "target": "10–12",
+     "rest": 60,
+     "group": null,
+     "cues": [
+      "Feet hooked, light plate held to your chest.",
+      "Curl up one vertebra at a time.",
+      "Exhale at the top.",
+      "Lower slowly — the way down matters most."
+     ],
+     "avoid": "Yanking on the neck or flopping back down.",
+     "guide": "https://fitbod.me/exercises/decline-sit-up",
+     "guideSrc": "Fitbod (video)",
+     "video": {
+      "id": "qjfHLvhgtI4",
+      "channel": "ThriveTraining"
+     },
+     "photos": [],
+     "frames": [
+      {
+       "src": "sketches/declinesitup-1.svg",
+       "label": "Top"
+      },
+      {
+       "src": "sketches/declinesitup-2.svg",
+       "label": "Bottom"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x",
+   "title": "Week 2 add-on",
+   "style": "Vertical-pull add-on",
+   "week": "Optional",
+   "note": "Add at the end of Day C if you want a vertical pull in week 2 (+5 min).",
+   "minutes": 5,
+   "items": [
+    {
+     "key": "pulldown",
+     "num": "+",
+     "en": "Neutral-Grip Lat Pulldown",
+     "ua": "Тяга верхнього блоку вузьким паралельним хватом",
+     "sets": 2,
+     "target": "8–10",
+     "rest": 75,
+     "group": null,
+     "cues": [
+      "Thighs locked under the pad.",
+      "Lean back slightly (~10–15°).",
+      "Pull the handle to your upper chest, elbows down.",
+      "Let the arms extend fully at the top."
+     ],
+     "avoid": "Leaning far back and rowing it down.",
+     "guide": "https://www.strengthlog.com/neutral-close-grip-lat-pulldown/",
+     "guideSrc": "StrengthLog (GIF)",
+     "video": {
+      "id": "IjoFCmLX7z0",
+      "channel": "PureGym"
+     },
+     "photos": [
+      {
+       "id": "17706037",
+       "page": "https://www.pexels.com/photo/man-exercising-at-gym-17706037/",
+       "caption": "Lat pulldown (grip may differ)"
+      }
+     ],
+     "frames": [
+      {
+       "src": "sketches/pulldown-2.svg",
+       "label": "Start"
+      },
+      {
+       "src": "sketches/pulldown-1.svg",
+       "label": "Finish"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+/* Offline support: app shell + drawings cached on install; photos, fonts and video thumbnails cached when first seen. */
+const VERSION = 'gp-v1';
+const SHELL = [
+"./",
+"index.html",
+"styles.css",
+"app.js",
+"data/plan.json",
+"manifest.webmanifest",
+"icons/icon-192.png",
+"icons/icon-512.png",
+"sketches/backext-1.svg",
+"sketches/bayesian-1.svg",
+"sketches/bayesian-2.svg",
+"sketches/cablecrunch-1.svg",
+"sketches/cablecrunch-2.svg",
+"sketches/cablefly-1.svg",
+"sketches/cablefly-2.svg",
+"sketches/calfstand-1.svg",
+"sketches/calfstand-2.svg",
+"sketches/chinup-1.svg",
+"sketches/chinup-2.svg",
+"sketches/copenhagen-1.svg",
+"sketches/dbbench-1.svg",
+"sketches/dbbench-2.svg",
+"sketches/dbrow-1.svg",
+"sketches/dbrow-2.svg",
+"sketches/deadbug-1.svg",
+"sketches/deadbug-2.svg",
+"sketches/declinesitup-1.svg",
+"sketches/declinesitup-2.svg",
+"sketches/farmer-1.svg",
+"sketches/farmer-2.svg",
+"sketches/goblet-1.svg",
+"sketches/goblet-2.svg",
+"sketches/invrow-1.svg",
+"sketches/invrow-2.svg",
+"sketches/kbswing-1.svg",
+"sketches/kbswing-2.svg",
+"sketches/kickback-1.svg",
+"sketches/kickback-2.svg",
+"sketches/landmine-1.svg",
+"sketches/landmine-2.svg",
+"sketches/lateral-1.svg",
+"sketches/lateral-2.svg",
+"sketches/legext-1.svg",
+"sketches/legext-2.svg",
+"sketches/legpress-1.svg",
+"sketches/legpress-2.svg",
+"sketches/lunge-1.svg",
+"sketches/lunge-2.svg",
+"sketches/macdip-1.svg",
+"sketches/macdip-2.svg",
+"sketches/meadows-1.svg",
+"sketches/meadows-2.svg",
+"sketches/ohp-1.svg",
+"sketches/ohp-2.svg",
+"sketches/pecdeck-1.svg",
+"sketches/pendulum-1.svg",
+"sketches/pendulum-2.svg",
+"sketches/preacher-1.svg",
+"sketches/preacher-2.svg",
+"sketches/pulldown-1.svg",
+"sketches/pulldown-2.svg",
+"sketches/pushdown-1.svg",
+"sketches/pushdown-2.svg",
+"sketches/pushup-1.svg",
+"sketches/pushup-2.svg",
+"sketches/revpec-1.svg",
+"sketches/sadbbench-1.svg",
+"sketches/sadbbench-2.svg",
+"sketches/sadbpress-1.svg",
+"sketches/sadbpress-2.svg",
+"sketches/seatcalf-1.svg",
+"sketches/seatcalf-2.svg",
+"sketches/slcalf-1.svg",
+"sketches/slcalf-2.svg",
+"sketches/slrdl-1.svg",
+"sketches/slrdl-2.svg",
+"sketches/spider-1.svg",
+"sketches/spider-2.svg",
+"sketches/suitcase-1.svg",
+"sketches/tbar-1.svg",
+"sketches/tbar-2.svg",
+"sketches/trapbar-1.svg",
+"sketches/trapbar-2.svg",
+"sketches/zottman-1.svg",
+"sketches/zottman-2.svg"
+];
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION && k !== 'gp-media').map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('fetch', (e) => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET') return;
+  if (url.origin === location.origin) {
+    // network-first so updates arrive; fall back to cache offline
+    e.respondWith(fetch(e.request).then((r) => { const copy = r.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+    return;
+  }
+  if (/images\.pexels\.com|i\.ytimg\.com|fonts\.(googleapis|gstatic)\.com/.test(url.hostname)) {
+    e.respondWith(caches.open('gp-media').then((c) => c.match(e.request).then((hit) => hit || fetch(e.request).then((r) => { if (r.ok || r.type === 'opaque') c.put(e.request, r.clone()); return r; }))));
+  }
+});
