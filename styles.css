@@ -165,3 +165,7 @@ a.day-card, a.ex-row, a.icon-btn { text-decoration: none; color: inherit; }
 /* keep every slide at its 6:5 box even when a photo is tall (aspect-ratio min-size fix) */
 .slide { overflow: hidden; min-height: 0; }
 .slides { align-items: flex-start; }
+/* compact EN/UA switch: same height as the title (~22px), with a larger invisible tap area */
+.lang { padding: 1px; align-self: center; }
+.lang button { position: relative; min-width: 30px; min-height: 0; height: 20px; padding: 0 7px; font-size: 11px; line-height: 20px; letter-spacing: .02em; }
+.lang button::before { content: ""; position: absolute; inset: -10px -2px; }
