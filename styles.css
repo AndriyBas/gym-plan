@@ -169,3 +169,5 @@ a.day-card, a.ex-row, a.icon-btn { text-decoration: none; color: inherit; }
 .lang { padding: 1px; align-self: center; }
 .lang button { position: relative; min-width: 30px; min-height: 0; height: 20px; padding: 0 7px; font-size: 11px; line-height: 20px; letter-spacing: .02em; }
 .lang button::before { content: ""; position: absolute; inset: -10px -2px; }
+/* no double-tap-to-zoom (iOS Safari + Android Chrome); pinch-zoom still works */
+html, body, a, button, input, label, summary, .slides { touch-action: manipulation; }
