@@ -90,12 +90,12 @@
   // ---------- rest timer ----------
   // Rest timer: a compact bar pinned to the top. It never blocks the app — browse the next exercise, the list, anything.
   // It doesn't navigate when it ends either: it beeps/vibrates and says "Go", so you stay wherever you are.
-  const rest = { end: 0, total: 0, tick: null, next: '', doneT: 0 };
+  const rest = { end: 0, total: 0, tick: null, next: '', pos: null, doneT: 0 };
   const restBar = $('#rest');
-  function startRest(seconds, nextText) {
+  function startRest(seconds, nextText, nextPos) {
     if (!seconds) return;
-    rest.total = seconds; rest.end = Date.now() + seconds * 1000; rest.next = nextText || '';
-    if (store.active) { store.active.rest = { end: rest.end, total: rest.total, next: rest.next }; save(); }
+    rest.total = seconds; rest.end = Date.now() + seconds * 1000; rest.next = nextText || ''; rest.pos = nextPos ?? null;
+    if (store.active) { store.active.rest = { end: rest.end, total: rest.total, next: rest.next, pos: rest.pos }; save(); }
     showRest();
   }
   function showRest() {
@@ -127,10 +127,16 @@
     if (store.active && store.active.rest) { store.active.rest.end = rest.end; store.active.rest.total = rest.total; save(); }
     updateRest();
   });
+  // tapping "Next: …" jumps back to the exercise you're resting for, wherever you browsed meanwhile
+  $('#rest-next').addEventListener('click', (e) => {
+    e.preventDefault(); if (!store.active) return;
+    if (rest.pos != null) { store.active.pos = rest.pos; save(); }
+    if (location.hash === '#/workout') { viewWorkout(); window.scrollTo(0, 0); } else go('#/workout');
+  });
   // resume a running rest after a reload / reopening the app
   function resumeRest() {
     const r = store.active && store.active.rest;
-    if (r && r.end > Date.now()) { Object.assign(rest, { end: r.end, total: r.total, next: r.next }); showRest(); }
+    if (r && r.end > Date.now()) { Object.assign(rest, { end: r.end, total: r.total, next: r.next, pos: r.pos ?? null }); showRest(); }
     else if (r) { delete store.active.rest; save(); }
   }
 
@@ -314,7 +320,7 @@
     const nx = d.items[nextPos];
     const nextSet = Math.min((a.done[nx.key] || []).length + 1, nx.sets);
     a.pos = nextPos; save();
-    startRest(it.rest, `Next: ${nx.en} — set ${nextSet} of ${nx.sets}`);
+    startRest(it.rest, `Next: ${nx.en} — set ${nextSet} of ${nx.sets}`, nextPos);
     viewWorkout(); window.scrollTo(0, 0);
   }
 

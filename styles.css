@@ -186,3 +186,5 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 @keyframes rb-pulse { 50% { filter: brightness(1.15); } }
 /* push page content below the bar while it shows */
 body.resting .wrap { padding-top: calc(16px + 56px + var(--safe-t)); }
+.rb-next { cursor: pointer; }
+.rb-next::after { content: " ›"; color: var(--acc); font-weight: 700; }
