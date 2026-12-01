@@ -20,20 +20,17 @@
 <body>
 <div id="app" aria-live="polite"></div>
 
-<div id="rest" class="rest" hidden role="dialog" aria-modal="true" aria-labelledby="rest-title">
-  <div class="rest-box">
-    <p class="rest-label" id="rest-title">Rest</p>
-    <div class="rest-ring">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="ring-bg"/><circle cx="60" cy="60" r="54" class="ring-fg" id="rest-arc"/></svg>
-      <span id="rest-time">1:30</span>
-    </div>
-    <p class="rest-next" id="rest-next"></p>
-    <div class="rest-actions">
-      <button class="btn ghost" data-rest="-15">−15 s</button>
-      <button class="btn" data-rest="skip">Skip rest</button>
-      <button class="btn ghost" data-rest="15">+15 s</button>
+<div id="rest" class="rest-bar" hidden role="timer" aria-label="Rest timer">
+  <div class="rb-inner">
+    <div class="rb-time"><span class="rb-label" id="rest-title">Rest</span><span id="rest-time">1:30</span></div>
+    <a class="rb-next" id="rest-next" href="#/workout"></a>
+    <div class="rb-actions">
+      <button type="button" data-rest="-15" aria-label="15 seconds less">−15</button>
+      <button type="button" data-rest="15" aria-label="15 seconds more">+15</button>
+      <button type="button" data-rest="skip" class="rb-skip" aria-label="End rest">✕</button>
     </div>
   </div>
+  <div class="rb-track"><div class="rb-fill" id="rest-arc"></div></div>
 </div>
 
 <div id="dialog" class="dialog" hidden role="dialog" aria-modal="true">

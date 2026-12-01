@@ -113,18 +113,8 @@ details.card ul, details.card ol { margin: 8px 0 2px; padding-left: 20px; color:
 .flow { font-size: 14px; color: var(--mute); margin: 8px 0 0; text-align: center; }
 
 /* Rest overlay */
-.rest, .dialog { position: fixed; inset: 0; z-index: 50; background: rgba(10,10,10,.92); display: grid; place-items: center; padding: 20px; }
-.rest[hidden], .dialog[hidden] { display: none; }
-.rest-box { width: 100%; max-width: 380px; text-align: center; color: #fff; }
-.rest-label { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; margin: 0 0 10px; }
-.rest-ring { position: relative; width: min(70vw, 260px); aspect-ratio: 1; margin: 0 auto; }
-.rest-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.ring-bg { fill: none; stroke: #2A2A2A; stroke-width: 8; }
-.ring-fg { fill: none; stroke: var(--acc); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 339.3; transition: stroke-dashoffset .25s linear; }
-#rest-time { position: absolute; inset: 0; display: grid; place-items: center; font: 700 64px/1 'Barlow Condensed', sans-serif; }
-.rest-next { color: #CFCCC3; min-height: 3em; margin: 14px 0; }
-.rest-actions { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 8px; }
-.rest-actions .ghost { background: #2A2A2A; color: #fff; }
+.dialog { position: fixed; inset: 0; z-index: 50; background: rgba(10,10,10,.92); display: grid; place-items: center; padding: 20px; }
+.dialog[hidden] { display: none; }
 .dialog-box { background: var(--card); color: var(--ink); border-radius: 18px; padding: 18px; max-width: 360px; width: 100%; }
 .dialog-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; }
 
@@ -174,3 +164,25 @@ html, body, a, button, input, label, summary, .slides { touch-action: manipulati
 /* no grey tap flash on iOS; tabs change colour without a fade */
 a, button, summary { -webkit-tap-highlight-color: transparent; }
 .nav-dots button { transition: none; }
+
+/* v3: rest timer = compact bar pinned to the top; the app underneath stays fully usable */
+.rest-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 30; padding-top: var(--safe-t); background: color-mix(in srgb, var(--card) 94%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0,0,0,.25); transform: translateZ(0); }
+@supports not (background: color-mix(in srgb, red 50%, blue)) { .rest-bar { background: var(--card); } }
+.rest-bar[hidden] { display: none; }
+.rb-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 16px; min-height: 52px; }
+.rb-time { display: flex; flex-direction: column; line-height: 1; flex: none; min-width: 58px; }
+.rb-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); margin-bottom: 3px; }
+#rest-time { font: 700 28px/1 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); }
+.rb-next { flex: 1; min-width: 0; font-size: 13px; line-height: 1.3; color: var(--mute); text-decoration: none; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rb-actions { display: flex; gap: 6px; flex: none; }
+.rb-actions button { border: 0; border-radius: 10px; background: var(--card2); color: var(--ink); font: 600 14px/1 Inter, sans-serif; min-width: 44px; height: 38px; padding: 0 8px; cursor: pointer; }
+.rb-actions .rb-skip { min-width: 38px; color: var(--mute); }
+.rb-track { height: 3px; background: var(--line); }
+.rb-fill { height: 100%; background: var(--acc); transform-origin: left; transition: transform .25s linear; }
+.rest-bar.done { background: var(--ok, #5FBF95); border-bottom-color: transparent; animation: rb-pulse .6s ease-in-out 3; }
+.rest-bar.done .rb-label, .rest-bar.done #rest-time, .rest-bar.done .rb-next { color: #0E2A1D; }
+.rest-bar.done .rb-actions button:not(.rb-skip) { visibility: hidden; }
+.rest-bar.done .rb-skip { background: rgba(0,0,0,.12); color: #0E2A1D; }
+@keyframes rb-pulse { 50% { filter: brightness(1.15); } }
+/* push page content below the bar while it shows */
+body.resting .wrap { padding-top: calc(16px + 56px + var(--safe-t)); }

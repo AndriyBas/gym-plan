@@ -88,30 +88,51 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && store.active && location.hash.startsWith('#/workout')) keepAwake(true); });
 
   // ---------- rest timer ----------
-  const rest = { end: 0, total: 0, tick: null, after: null };
-  function startRest(seconds, nextText, after) {
-    if (!seconds) { after && after(); return; }
-    rest.total = seconds; rest.end = Date.now() + seconds * 1000; rest.after = after;
-    $('#rest-next').textContent = nextText || '';
-    $('#rest').hidden = false;
+  // Rest timer: a compact bar pinned to the top. It never blocks the app — browse the next exercise, the list, anything.
+  // It doesn't navigate when it ends either: it beeps/vibrates and says "Go", so you stay wherever you are.
+  const rest = { end: 0, total: 0, tick: null, next: '', doneT: 0 };
+  const restBar = $('#rest');
+  function startRest(seconds, nextText) {
+    if (!seconds) return;
+    rest.total = seconds; rest.end = Date.now() + seconds * 1000; rest.next = nextText || '';
+    if (store.active) { store.active.rest = { end: rest.end, total: rest.total, next: rest.next }; save(); }
+    showRest();
+  }
+  function showRest() {
+    clearTimeout(rest.doneT);
+    $('#rest-next').textContent = rest.next;
+    restBar.classList.remove('done'); $('#rest-title').textContent = 'Rest';
+    restBar.hidden = false; document.body.classList.add('resting');
     clearInterval(rest.tick); rest.tick = setInterval(updateRest, 250); updateRest();
   }
   function updateRest() {
     const left = (rest.end - Date.now()) / 1000;
-    $('#rest-time').textContent = fmtTime(Math.ceil(left));
-    $('#rest-arc').style.strokeDashoffset = String(339.3 * (1 - Math.max(0, left) / rest.total));
-    if (left <= 0) { beep(); stopRest(); }
+    $('#rest-time').textContent = fmtTime(Math.max(0, Math.ceil(left)));
+    $('#rest-arc').style.transform = `scaleX(${Math.max(0, Math.min(1, left / rest.total))})`;
+    if (left <= 0) restDone();
   }
-  function stopRest() {
-    clearInterval(rest.tick); rest.tick = null; $('#rest').hidden = true;
-    const f = rest.after; rest.after = null; f && f();
+  function clearRestState() { clearInterval(rest.tick); rest.tick = null; if (store.active && store.active.rest) { delete store.active.rest; save(); } }
+  function restDone() {
+    clearRestState(); beep();
+    restBar.classList.add('done'); $('#rest-title').textContent = 'Go!'; $('#rest-time').textContent = '0:00';
+    rest.doneT = setTimeout(hideRest, 6000);
   }
-  $('#rest').addEventListener('click', (e) => {
-    const a = e.target.closest('[data-rest]'); if (!a) return;
-    const v = a.dataset.rest;
-    if (v === 'skip') return stopRest();
-    rest.end += Number(v) * 1000; rest.total = Math.max(rest.total + Number(v), 1); updateRest();
+  function hideRest() { clearTimeout(rest.doneT); clearRestState(); restBar.hidden = true; restBar.classList.remove('done'); document.body.classList.remove('resting'); }
+  function stopRest() { hideRest(); }
+  restBar.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-rest]'); if (!b) return;
+    const v = b.dataset.rest;
+    if (v === 'skip' || restBar.classList.contains('done')) return hideRest();
+    rest.end = Math.max(Date.now() + 1000, rest.end + Number(v) * 1000); rest.total = Math.max(rest.total + Number(v), 1);
+    if (store.active && store.active.rest) { store.active.rest.end = rest.end; store.active.rest.total = rest.total; save(); }
+    updateRest();
   });
+  // resume a running rest after a reload / reopening the app
+  function resumeRest() {
+    const r = store.active && store.active.rest;
+    if (r && r.end > Date.now()) { Object.assign(rest, { end: r.end, total: r.total, next: r.next }); showRest(); }
+    else if (r) { delete store.active.rest; save(); }
+  }
 
   // ---------- views ----------
   const openSecs = new Set();
@@ -279,6 +300,7 @@
   }
 
   function logSet() {
+    hideRest(); // logging a set means the rest is over (even if cut short)
     const a = store.active, d = dayById(a.day), it = d.items[a.pos];
     const w = $('#w').value.trim().replace(',', '.'), r = $('#r').value.trim();
     (a.done[it.key] = a.done[it.key] || []).push({ w, r, t: Date.now() });
@@ -291,9 +313,9 @@
     if (roundDone && nextPos >= d.items.length) { viewWorkout(); return finishWorkout(); }
     const nx = d.items[nextPos];
     const nextSet = Math.min((a.done[nx.key] || []).length + 1, nx.sets);
-    startRest(it.rest, `Next: ${nx.en} — set ${nextSet} of ${nx.sets}`, () => { a.pos = nextPos; save(); viewWorkout(); window.scrollTo(0, 0); });
     a.pos = nextPos; save();
-    viewWorkout();
+    startRest(it.rest, `Next: ${nx.en} — set ${nextSet} of ${nx.sets}`);
+    viewWorkout(); window.scrollTo(0, 0);
   }
 
   function advance(pos) {
@@ -316,7 +338,7 @@
     if (sets.length) store.history.unshift(session);
     store.history = store.history.slice(0, 200);
     store.active = null; save(); keepAwake(false);
-    if (!$('#rest').hidden) { rest.after = null; stopRest(); }
+    hideRest();
     go('#/done');
   }
 
@@ -393,7 +415,7 @@
   }
   window.addEventListener('hashchange', () => route());
 
-  fetch('data/plan.json').then((r) => r.json()).then((d) => { plan = d; route(); })
+  fetch('data/plan.json').then((r) => r.json()).then((d) => { plan = d; route(); resumeRest(); })
     .catch(() => { app.innerHTML = '<div class="wrap"><p class="empty">Could not load the plan. Check your connection and reload.</p></div>'; });
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
